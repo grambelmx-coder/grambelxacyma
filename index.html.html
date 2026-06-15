@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Rifa Asador Mundial 2026 — ACYMA × Gram-Bel</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:#0a0a0a;color:#fff;min-height:100vh}
+input,select,button{font-family:inherit}
+.page{display:none;min-height:100vh}
+.page.active{display:block}
+.btn{border:none;border-radius:12px;padding:13px 20px;font-weight:700;font-size:15px;cursor:pointer;display:block;text-align:center;width:100%;transition:opacity .2s}
+.btn:disabled{opacity:.5;cursor:default}
+.btn-red{background:linear-gradient(135deg,#c8102e,#8b0000);color:#fff}
+.btn-green{background:#15803d;color:#fff}
+.btn-ghost{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.6)}
+.btn-sm{padding:6px 14px;font-size:12px;border-radius:8px;width:auto;display:inline-block}
+.inp{width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:10px 13px;color:#fff;font-size:14px;outline:none}
+.inp:focus{border-color:#c8102e}
+.inp.err{border-color:#ef4444}
+.lbl{color:rgba(255,255,255,.5);font-size:11px;display:block;margin-bottom:4px;font-weight:600;letter-spacing:.5px}
+.errmsg{color:#f87171;font-size:11px;margin-top:3px;display:none}
+.card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:1.25rem}
+.tab-btn{border-radius:20px;padding:6px 16px;font-size:13px;cursor:pointer;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.06);color:rgba(255,255,255,.5);width:auto;display:inline-block}
+.tab-btn.on{background:#c8102e;border-color:#c8102e;color:#fff;font-weight:600}
+.tab{display:none}
+.tab.on{display:block}
+.radio-op{display:flex;align-items:center;gap:10px;cursor:pointer;padding:9px 12px;border-radius:10px;border:.5px solid rgba(255,255,255,.12);margin-bottom:7px}
+.radio-op:hover{background:rgba(200,16,46,.1);border-color:rgba(200,16,46,.35)}
+.radio-op.sel{background:rgba(200,16,46,.18);border-color:#c8102e}
+.prog{height:6px;background:rgba(255,255,255,.1);border-radius:99px;margin-bottom:1.25rem}
+.prog-f{height:6px;background:linear-gradient(90deg,#c8102e,#f59e0b);border-radius:99px;transition:width .4s}
+.logo-r{background:#c8102e;border-radius:12px;padding:10px 20px;display:inline-flex;align-items:center;justify-content:center}
+.logo-g{background:#b8900a;border-radius:12px;padding:10px 16px;display:inline-flex;align-items:center;justify-content:center}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{text-align:left;padding:7px 10px;color:rgba(255,255,255,.4);font-size:11px;border-bottom:.5px solid rgba(255,255,255,.1);white-space:nowrap}
+td{padding:7px 10px;border-bottom:.5px solid rgba(255,255,255,.05);vertical-align:middle}
+tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+.flash{position:fixed;top:16px;left:50%;transform:translateX(-50%);border-radius:20px;padding:8px 20px;font-size:13px;font-weight:600;z-index:9999;display:none}
+@media(min-width:600px){.form2{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
+</style>
+</head>
+<body>
+<div class="flash" id="flash"></div>
+
+<!-- HOME -->
+<div id="pg-home" class="page active">
+  <div style="background:linear-gradient(160deg,#0a0a0a,#1a0005 45%,#0d1a0d);padding-bottom:2rem;position:relative;overflow:hidden">
+    <div style="position:absolute;top:0;left:0;right:0;height:400px;background:radial-gradient(ellipse at 50% 0%,rgba(200,16,46,.2),transparent 70%);pointer-events:none"></div>
+    <!-- Header logos -->
+    <div style="position:relative;z-index:2;padding:2rem 1rem 0;text-align:center">
+      <div style="display:inline-flex;gap:20px;align-items:center;justify-content:center;margin-bottom:8px">
+        <div class="logo-r" style="box-shadow:0 6px 24px rgba(200,16,46,.5)">
+          <img src="https://gram-bel.com/wp-content/uploads/2022/04/gbrambel.jpg" alt="Gram-Bel" style="height:56px;display:block;border-radius:4px" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg style="display:none" width="130" height="56" viewBox="0 0 130 56"><text x="65" y="28" text-anchor="middle" font-family="Arial Black" font-size="16" font-weight="900" fill="white">GRAM-BEL</text><text x="65" y="44" text-anchor="middle" font-family="Arial" font-size="8" fill="rgba(255,255,255,.8)" letter-spacing="2">SISTEMAS DE FIJACIÓN</text></svg>
+        </div>
+        <div style="width:2px;height:52px;background:rgba(255,255,255,.15);border-radius:99px"></div>
+        <div class="logo-g" style="box-shadow:0 6px 24px rgba(184,144,10,.4)">
+          <img src="https://acyma.com.mx/wp-content/uploads/2016/09/logo-acyma2.png" alt="ACYMA" style="height:56px;display:block;border-radius:4px" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg style="display:none" width="100" height="56" viewBox="0 0 100 56"><text x="50" y="32" text-anchor="middle" font-family="Arial Black" font-size="20" font-weight="900" fill="white">ACYMA</text></svg>
+        </div>
+      </div>
+      <div style="text-align:right;padding:0 1.5rem">
+        <button class="btn btn-ghost btn-sm" onclick="showPage('pg-adminLogin')" style="opacity:.3;font-size:10px">Admin</button>
+      </div>
+    </div>
+    <!-- Hero -->
+    <div style="position:relative;z-index:2;text-align:center;padding:1rem 1.5rem 2rem">
+      <div style="font-size:52px;margin-bottom:10px">🔥⚽</div>
+      <p style="color:rgba(255,255,255,.5);font-size:11px;letter-spacing:3px;margin-bottom:10px">MUNDIAL 2026 · CONCURSO</p>
+      <h1 style="font-size:clamp(2rem,8vw,3.5rem);font-weight:900;line-height:1.05;margin-bottom:10px">
+        <span style="color:#c8102e">GANA UN</span><br>
+        <span style="background:linear-gradient(135deg,#ffd700,#ff8c00);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">ASADOR 🏆</span>
+      </h1>
+      <p style="color:rgba(255,255,255,.55);font-size:14px;margin-bottom:1.75rem;line-height:1.6">Responde 7 preguntas sobre el Mundial 2026<br>y participa en el sorteo de un asador</p>
+      <button class="btn btn-red" onclick="showPage('pg-registro')" style="width:auto;font-size:17px;padding:16px 48px;border-radius:50px">¡Participar ahora! →</button>
+      <p style="margin-top:14px;font-size:12px"><a href="https://gram-bel.com/politica-privacidad/" target="_blank" style="color:rgba(255,255,255,.4);text-decoration:underline">Aviso de privacidad</a></p>
+    </div>
+  </div>
+  <!-- Pasos -->
+  <div style="max-width:600px;margin:0 auto;padding:2rem 1rem">
+    <p style="text-align:center;color:rgba(255,255,255,.4);font-size:11px;letter-spacing:2px;margin-bottom:1.25rem">¿CÓMO PARTICIPAR?</p>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:14px">
+        <div style="width:36px;height:36px;border-radius:50%;background:#c8102e;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;flex-shrink:0;color:#fff">1</div>
+        <div style="font-size:22px;flex-shrink:0">📋</div>
+        <div><p style="font-weight:600;margin:0;font-size:14px">Regístrate</p><p style="color:rgba(255,255,255,.4);font-size:12px;margin:2px 0 0">Nombre, folio de ticket, correo y teléfono</p></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:14px">
+        <div style="width:36px;height:36px;border-radius:50%;background:#c8102e;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;flex-shrink:0;color:#fff">2</div>
+        <div style="font-size:22px;flex-shrink:0">⚽</div>
+        <div><p style="font-weight:600;margin:0;font-size:14px">Responde las preguntas</p><p style="color:rgba(255,255,255,.4);font-size:12px;margin:2px 0 0">Pronósticos del Mundial 2026</p></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:14px">
+        <div style="width:36px;height:36px;border-radius:50%;background:#c8102e;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;flex-shrink:0;color:#fff">3</div>
+        <div style="font-size:22px;flex-shrink:0">🏆</div>
+        <div><p style="font-weight:600;margin:0;font-size:14px">¡Participa en el sorteo!</p><p style="color:rgba(255,255,255,.4);font-size:12px;margin:2px 0 0">Todos los registrados compiten por el asador</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- REGISTRO -->
+<div id="pg-registro" class="page">
+  <div style="max-width:560px;margin:0 auto;padding:1rem">
+    <button class="btn btn-ghost btn-sm" onclick="showPage('pg-home')" style="margin-bottom:1rem">← Volver</button>
+    <div style="text-align:center;margin-bottom:1.5rem">
+      <div style="display:inline-flex;gap:16px;align-items:center;justify-content:center;margin-bottom:14px">
+        <div class="logo-r" style="padding:7px 14px">
+          <img src="https://gram-bel.com/wp-content/uploads/2022/04/gbrambel.jpg" alt="Gram-Bel" style="height:38px;display:block;border-radius:3px" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg style="display:none" width="100" height="38" viewBox="0 0 100 38"><text x="50" y="24" text-anchor="middle" font-family="Arial Black" font-size="13" fill="white">GRAM-BEL</text></svg>
+        </div>
+        <div style="width:2px;height:34px;background:rgba(255,255,255,.15);border-radius:99px"></div>
+        <div class="logo-g" style="padding:7px 12px">
+          <img src="https://acyma.com.mx/wp-content/uploads/2016/09/logo-acyma2.png" alt="ACYMA" style="height:38px;display:block;border-radius:3px" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/>
+          <svg style="display:none" width="80" height="38" viewBox="0 0 80 38"><text x="40" y="24" text-anchor="middle" font-family="Arial Black" font-size="16" fill="white">ACYMA</text></svg>
+        </div>
+      </div>
+      <h2 style="font-weight:700;margin-bottom:4px">Paso 1 — Tus datos</h2>
+      <p style="color:rgba(255,255,255,.4);font-size:13px">Completa tu registro para continuar a las preguntas</p>
+    </div>
+    <div class="card" style="margin-bottom:12px">
+      <div class="form2" style="display:flex;flex-direction:column;gap:12px">
+        <div>
+          <label class="lbl">NOMBRE COMPLETO *</label>
+          <input id="f-nombre" class="inp" placeholder="Ej. Juan Pérez García"/>
+          <p class="errmsg" id="e-nombre">Ingresa tu nombre completo</p>
+        </div>
+        <div>
+          <label class="lbl">FOLIO DE TICKET *</label>
+          <input id="f-folio" class="inp" placeholder="Ej. TK-00123"/>
+          <p class="errmsg" id="e-folio">Ingresa el folio de tu ticket</p>
+        </div>
+        <div>
+          <label class="lbl">CORREO ELECTRÓNICO *</label>
+          <input id="f-correo" class="inp" type="email" placeholder="correo@ejemplo.com"/>
+          <p class="errmsg" id="e-correo">Ingresa un correo válido</p>
+        </div>
+        <div>
+          <label class="lbl">TELÉFONO *</label>
+          <input id="f-tel" class="inp" type="tel" placeholder="Ej. 6641234567"/>
+          <p class="errmsg" id="e-tel">Ingresa tu teléfono (mínimo 8 dígitos)</p>
+        </div>
+      </div>
+    </div>
+    <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:12px 14px;margin-bottom:14px;font-size:12px;color:rgba(255,255,255,.4);line-height:1.6">
+      🔒 Al participar aceptas nuestro <a href="https://gram-bel.com/politica-privacidad/" target="_blank" style="color:#c8102e;text-decoration:underline">Aviso de Privacidad</a>.
+    </div>
+    <button class="btn btn-red" onclick="irAPreguntas()">Continuar a las preguntas →</button>
+  </div>
+</div>
+
+<!-- PREGUNTAS -->
+<div id="pg-preguntas" class="page">
+  <div style="max-width:520px;margin:0 auto;padding:1rem">
+    <div style="text-align:center;margin-bottom:1rem">
+      <p style="color:rgba(255,255,255,.4);font-size:11px;letter-spacing:2px;margin-bottom:4px">PASO 2 — PRONÓSTICOS</p>
+      <h2 style="font-weight:700;font-size:1.3rem">¿Qué pasará en el Mundial? ⚽</h2>
+    </div>
+    <div class="prog"><div class="prog-f" id="prog-f" style="width:0%"></div></div>
+    <p id="preg-n" style="text-align:center;color:rgba(255,255,255,.35);font-size:12px;margin-bottom:14px"></p>
+    <div id="preg-box"></div>
+    <p id="e-preg" style="color:#f87171;font-size:13px;text-align:center;margin-bottom:10px;display:none">Selecciona una respuesta para continuar</p>
+    <div style="display:flex;gap:8px;margin-top:8px">
+      <button class="btn btn-ghost" id="btn-prev" onclick="prevP()" style="display:none">← Anterior</button>
+      <button class="btn btn-red" id="btn-next" onclick="nextP()">Siguiente →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN LOGIN -->
+<div id="pg-adminLogin" class="page">
+  <div style="max-width:360px;margin:3rem auto;padding:0 1rem">
+    <div class="card">
+      <div style="text-align:center;margin-bottom:1.5rem">
+        <div style="font-size:36px;margin-bottom:8px">🔐</div>
+        <p style="font-weight:700;margin-bottom:2px">Panel Administrador</p>
+        <p style="color:rgba(255,255,255,.35);font-size:12px">Rifa Asador · ACYMA × Gram-Bel</p>
+      </div>
+      <div style="position:relative;margin-bottom:8px">
+        <input id="adm-pass" class="inp" type="password" placeholder="Contraseña" onkeydown="if(event.key==='Enter')loginAdmin()"/>
+        <button type="button" onclick="var i=document.getElementById('adm-pass');i.type=i.type==='password'?'text':'password'" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;color:rgba(255,255,255,.4);cursor:pointer;font-size:16px">👁</button>
+      </div>
+      <p id="adm-err" style="color:#f87171;font-size:12px;margin-bottom:8px;display:none">Contraseña incorrecta</p>
+      <button class="btn btn-red" style="margin-bottom:8px" onclick="loginAdmin()">Entrar</button>
+      <button class="btn btn-ghost" onclick="showPage('pg-home')">Cancelar</button>
+      <p style="color:rgba(255,255,255,.12);font-size:11px;text-align:center;margin-top:12px">Contraseña: Acyma#2026</p>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN -->
+<div id="pg-admin" class="page">
+  <div style="max-width:1000px;margin:0 auto;padding:1rem">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:8px">
+      <div>
+        <h2 style="font-weight:700;margin:0">Panel Admin — Rifa Asador</h2>
+        <p style="color:rgba(255,255,255,.35);font-size:12px;margin:0">ACYMA × Gram-Bel · Mundial 2026</p>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <span id="adm-msg" style="font-size:12px;display:none"></span>
+        <button class="btn btn-green btn-sm" onclick="exportExcel()">⬇ Descargar Excel</button>
+        <button class="btn btn-sm" style="background:rgba(96,165,250,.15);border:1px solid rgba(96,165,250,.3);color:#93c5fd" onclick="recargar()">↺ Recargar</button>
+        <button class="btn btn-ghost btn-sm" onclick="showPage('pg-home')">Salir</button>
+      </div>
+    </div>
+    <div id="adm-kpis" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:1rem"></div>
+    <div style="display:flex;gap:6px;margin-bottom:1rem;flex-wrap:wrap">
+      <button class="tab-btn on" id="tb-part" onclick="setTab('part')">👥 Participantes</button>
+      <button class="tab-btn" id="tb-res" onclick="setTab('res')">✅ Resultados</button>
+      <button class="tab-btn" id="tb-resp" onclick="setTab('resp')">📊 Respuestas</button>
+      <button class="tab-btn" id="tb-cfg" onclick="setTab('cfg')">⚙️ Activar/Desactivar</button>
+    </div>
+    <div id="tc-part" class="tab on"></div>
+    <div id="tc-res" class="tab"></div>
+    <div id="tc-resp" class="tab"></div>
+    <div id="tc-cfg" class="tab"></div>
+  </div>
+</div>
+
+<script>
+var API = "https://script.google.com/macros/s/AKfycbx3oXwQU8tl1VLKNhej3YqaPxlnKxPEQ6BOaRJ5Jo5XGOzR_GJXIvjRD0sEYeWEoZRp/exec";
+var PASS = "Acyma#2026";
+
+var PREGUNTAS = [
+  {id:2, grp:"🇲🇽 Partido 1 · Jun 11",  txt:"¿Por cuántos goles ganará el equipo que gane México vs Sudáfrica?", ops:["1 gol de diferencia","2 goles de diferencia","3 o más goles de diferencia","Empate / penales"], activa:true},
+  {id:3, grp:"🇲🇽 Partido 2 · Jun 18",  txt:"¿Quién ganará el partido México vs Corea del Sur?",              ops:["México","Empate","Corea del Sur"], activa:true},
+  {id:4, grp:"🇲🇽 Partido 3 · Jun 24",  txt:"¿Quién ganará el partido Chequia vs México?",                   ops:["México","Empate","Chequia"], activa:true},
+  {id:5, grp:"🇲🇽 Avance de México",     txt:"¿México llegará a cuartos de final del Mundial 2026?",          ops:["Sí, llega a cuartos de final","Llega a octavos pero no a cuartos","No pasa de la fase de grupos"], activa:true},
+  {id:6, grp:"🏆 Final del Mundial",     txt:"¿Cuál será el primer país finalista del Mundial 2026?",         ops:["Brasil","Francia","Argentina","España","Inglaterra","Alemania","Portugal","Países Bajos","México","Otro"], activa:true},
+  {id:7, grp:"🏆 Final del Mundial",     txt:"¿Cuál será el segundo país finalista del Mundial 2026?",        ops:["Brasil","Francia","Argentina","España","Inglaterra","Alemania","Portugal","Países Bajos","México","Otro"], activa:true},
+  {id:8, grp:"🏆 Final del Mundial",     txt:"¿Por cuántos goles de diferencia ganará el campeón del Mundial 2026?", ops:["1 gol de diferencia","2 goles de diferencia","3 o más goles de diferencia","Se decide en penales o prórroga"], activa:true}
+];
+
+var datosReg  = {nombre:"",folio:"",correo:"",tel:""};
+var respTemp  = {};
+var pregIdx   = 0;
+var registros = [];
+var resultados= {};
+
+function activas(){ return PREGUNTAS.filter(function(p){ return p.activa; }); }
+
+// ── API ───────────────────────────────────────────────────────
+async function api(params){
+  var encoded = encodeURIComponent(JSON.stringify(params));
+  try{
+    var r = await fetch(API+"?data="+encoded);
+    var t = await r.text();
+    var m = t.match(/\{[\s\S]*\}/);
+    return m ? JSON.parse(m[0]) : {error:"Sin respuesta"};
+  }catch(e){ return {error:e.toString()}; }
+}
+
+// ── UI ────────────────────────────────────────────────────────
+function showPage(id){
+  document.querySelectorAll(".page").forEach(function(p){ p.style.display="none"; p.classList.remove("active"); });
+  var el=document.getElementById(id);
+  if(el){ el.style.display="block"; el.classList.add("active"); window.scrollTo(0,0); }
+}
+
+function showFlash(msg,ok){
+  var el=document.getElementById("flash");
+  el.textContent=msg;
+  el.style.background=ok===false?"rgba(239,68,68,.2)":"rgba(21,128,61,.2)";
+  el.style.border=ok===false?"1px solid #ef4444":"1px solid rgba(34,197,94,.5)";
+  el.style.color=ok===false?"#f87171":"#86efac";
+  el.style.display="block";
+  setTimeout(function(){ el.style.display="none"; },3500);
+}
+
+function showE(id,msg){ var i=document.getElementById("f-"+id); if(i) i.classList.add("err"); var e=document.getElementById("e-"+id); if(e){ if(msg) e.textContent=msg; e.style.display="block"; } }
+function hideE(id){ var i=document.getElementById("f-"+id); if(i) i.classList.remove("err"); var e=document.getElementById("e-"+id); if(e) e.style.display="none"; }
+
+// ── REGISTRO ──────────────────────────────────────────────────
+async function irAPreguntas(){
+  var n=document.getElementById("f-nombre").value.trim();
+  var f=document.getElementById("f-folio").value.trim();
+  var c=document.getElementById("f-correo").value.trim();
+  var t=document.getElementById("f-tel").value.trim();
+  var ok=true;
+  ["nombre","folio","correo","tel"].forEach(hideE);
+  if(n.length<2){ showE("nombre","Ingresa tu nombre completo"); ok=false; }
+  if(f.length<1){ showE("folio","Ingresa el folio de tu ticket"); ok=false; }
+  if(!c.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)){ showE("correo","Ingresa un correo válido"); ok=false; }
+  if(t.replace(/\D/g,"").length<8){ showE("tel","Ingresa tu teléfono (mínimo 8 dígitos)"); ok=false; }
+  if(!ok) return;
+  datosReg={nombre:n,folio:f,correo:c,tel:t};
+  respTemp={}; pregIdx=0;
+  showPage("pg-preguntas");
+  document.getElementById("preg-box").innerHTML='<div style="text-align:center;padding:2rem;color:rgba(255,255,255,.4)">⏳ Cargando preguntas...</div>';
+  document.getElementById("btn-next").style.display="none";
+  document.getElementById("btn-prev").style.display="none";
+  await cargarConfig();
+  if(activas().length===0){
+    document.getElementById("preg-box").innerHTML='<div style="text-align:center;padding:2rem;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.25);border-radius:14px"><p style="font-size:22px;margin-bottom:8px">⏸️</p><p style="color:#f59e0b;font-weight:600">El concurso está en pausa temporalmente</p><p style="color:rgba(255,255,255,.4);font-size:13px;margin-top:6px">¡Vuelve pronto!</p></div>';
+    return;
+  }
+  document.getElementById("btn-next").style.display="block";
+  renderP();
+}
+
+// ── PREGUNTAS ─────────────────────────────────────────────────
+function renderP(){
+  var lst=activas();
+  var p=lst[pregIdx];
+  var total=lst.length;
+  document.getElementById("prog-f").style.width=Math.round((pregIdx/total)*100)+"%";
+  document.getElementById("preg-n").textContent="Pregunta "+(pregIdx+1)+" de "+total;
+  document.getElementById("e-preg").style.display="none";
+  document.getElementById("btn-prev").style.display=pregIdx>0?"block":"none";
+  document.getElementById("btn-next").textContent=pregIdx===total-1?"✅ Enviar mis respuestas":"Siguiente →";
+  var sel=respTemp[p.id];
+  var otroIdx=p.ops.indexOf("Otro");
+  var html='<div style="background:rgba(255,255,255,.04);border:.5px solid rgba(255,255,255,.1);border-radius:14px;padding:16px;margin-bottom:14px">';
+  html+='<p style="font-size:10px;color:rgba(255,255,255,.35);font-weight:700;letter-spacing:1px;margin-bottom:8px">'+p.grp+'</p>';
+  html+='<p style="font-size:15px;font-weight:600;margin-bottom:16px;line-height:1.55;color:rgba(255,255,255,.92)">'+p.txt+'</p>';
+  p.ops.forEach(function(op,oi){
+    html+='<div class="radio-op'+(sel===oi?" sel":"")+'" onclick="selOp('+oi+')">';
+    html+='<input type="radio" name="preg"'+(sel===oi?" checked":"")+'  style="accent-color:#c8102e;width:16px;height:16px;flex-shrink:0"/>';
+    html+='<span style="font-size:14px;color:rgba(255,255,255,.85)">'+op+'</span></div>';
+  });
+  if(otroIdx!==-1){
+    html+='<div id="otro-box" style="margin-top:10px;display:'+(sel===otroIdx?"block":"none")+'">';
+    html+='<label class="lbl">ESCRIBE TU RESPUESTA</label>';
+    html+='<input id="otro-inp" class="inp" placeholder="Ej. Países Bajos, Portugal..." value="'+(respTemp["otro_"+p.id]||"")+'" oninput="respTemp[\'otro_'+p.id+'\']=this.value.trim();document.getElementById(\'e-otro\').style.display=\'none\'" style="font-size:14px"/>';
+    html+='<p id="e-otro" style="color:#f87171;font-size:11px;margin-top:4px;display:none">Escribe tu respuesta antes de continuar</p>';
+    html+='</div>';
+  }
+  html+='</div>';
+  document.getElementById("preg-box").innerHTML=html;
+}
+
+function selOp(oi){
+  var p=activas()[pregIdx];
+  respTemp[p.id]=oi;
+  document.querySelectorAll(".radio-op").forEach(function(el,i){ el.classList.toggle("sel",i===oi); el.querySelector("input").checked=(i===oi); });
+  document.getElementById("e-preg").style.display="none";
+  var otroIdx=p.ops.indexOf("Otro");
+  var ob=document.getElementById("otro-box");
+  if(ob){
+    ob.style.display=(oi===otroIdx?"block":"none");
+    if(oi!==otroIdx) delete respTemp["otro_"+p.id];
+    else setTimeout(function(){ var i=document.getElementById("otro-inp"); if(i) i.focus(); },80);
+  }
+}
+
+function prevP(){ if(pregIdx>0){ pregIdx--; renderP(); } }
+
+async function nextP(){
+  var lst=activas();
+  var p=lst[pregIdx];
+  if(respTemp[p.id]===undefined){ document.getElementById("e-preg").style.display="block"; return; }
+  var otroIdx=p.ops.indexOf("Otro");
+  if(respTemp[p.id]===otroIdx && !(respTemp["otro_"+p.id]||"").trim()){
+    document.getElementById("e-otro").style.display="block";
+    document.getElementById("otro-inp").focus();
+    return;
+  }
+  if(pregIdx<lst.length-1){ pregIdx++; renderP(); }
+  else{ await enviar(); }
+}
+
+function getRespuesta(p){
+  var idx=respTemp[p.id];
+  if(idx===undefined) return "";
+  if(p.ops[idx]==="Otro" && respTemp["otro_"+p.id]) return "Otro: "+respTemp["otro_"+p.id];
+  return p.ops[idx]||"";
+}
+
+async function enviar(){
+  var btn=document.getElementById("btn-next");
+  btn.disabled=true; btn.textContent="Guardando...";
+  var lst=activas();
+  var respsArr=lst.map(function(p){ return getRespuesta(p); });
+  var resumen=lst.map(function(p,i){ return "P"+(i+1)+": "+getRespuesta(p); }).join(" | ");
+  try{
+    var d=await api({action:"insert",nombre:datosReg.nombre,folio:datosReg.folio,correo:datosReg.correo,tel:datosReg.tel,respuestas:JSON.stringify(respsArr),resumen:resumen});
+    if(d.error){ showFlash("⚠️ "+d.error,false); btn.disabled=false; btn.textContent="✅ Enviar mis respuestas"; return; }
+    mostrarExito(respsArr);
+  }catch(e){ showFlash("⚠️ Error de conexión",false); btn.disabled=false; btn.textContent="✅ Enviar mis respuestas"; }
+}
+
+function mostrarExito(respsArr){
+  document.getElementById("prog-f").style.width="100%";
+  document.getElementById("preg-n").textContent="";
+  document.getElementById("e-preg").style.display="none";
+  document.getElementById("btn-prev").style.display="none";
+  document.getElementById("btn-next").style.display="none";
+  var html='<div style="background:rgba(21,128,61,.08);border:1px solid rgba(21,128,61,.35);border-radius:20px;padding:2rem;text-align:center">';
+  html+='<div style="font-size:60px;margin-bottom:14px">🎉</div>';
+  html+='<h3 style="color:#86efac;font-weight:700;font-size:1.4rem;margin:0 0 8px">¡Ya estás participando!</h3>';
+  html+='<p style="color:rgba(255,255,255,.6);font-size:14px;margin:0 0 20px;line-height:1.6"><strong style="color:#fff">'+datosReg.nombre+'</strong>, tu registro fue guardado.<br>¡Mucha suerte en el sorteo del asador! 🔥</p>';
+  html+='<div style="background:rgba(0,0,0,.3);border-radius:14px;padding:1.25rem;margin-bottom:16px;text-align:left">';
+  html+='<p style="color:rgba(255,255,255,.4);font-size:11px;font-weight:600;margin:0 0 8px">TUS DATOS</p>';
+  html+='<p style="margin:3px 0;font-size:13px"><span style="color:rgba(255,255,255,.4)">Nombre:</span> <strong>'+datosReg.nombre+'</strong></p>';
+  html+='<p style="margin:3px 0;font-size:13px"><span style="color:rgba(255,255,255,.4)">Folio:</span> <strong>'+datosReg.folio+'</strong></p>';
+  html+='<p style="margin:3px 0;font-size:13px"><span style="color:rgba(255,255,255,.4)">Correo:</span> '+datosReg.correo+'</p>';
+  html+='<p style="margin:3px 0;font-size:13px"><span style="color:rgba(255,255,255,.4)">Teléfono:</span> '+datosReg.tel+'</p>';
+  html+='</div>';
+  html+='<p style="font-size:11px;color:rgba(255,255,255,.3);margin-bottom:16px"><a href="https://gram-bel.com/politica-privacidad/" target="_blank" style="color:rgba(255,255,255,.4);text-decoration:underline">Aviso de privacidad</a></p>';
+  html+='<button class="btn btn-red" onclick="showPage(\'pg-home\')">Volver al inicio</button></div>';
+  document.getElementById("preg-box").innerHTML=html;
+}
+
+// ── CONFIG ────────────────────────────────────────────────────
+async function cargarConfig(){
+  try{
+    var d=await api({action:"getConfig"});
+    if(d&&d.config&&Object.keys(d.config).length>0){
+      var tienePregs=Object.keys(d.config).some(function(k){ return k.indexOf("preg_")===0; });
+      if(tienePregs){
+        PREGUNTAS.forEach(function(p){
+          var v=d.config["preg_"+p.id];
+          if(v!==undefined) p.activa=(v==="true");
+        });
+      }
+      if(d.config.resultados){ try{ resultados=JSON.parse(d.config.resultados); }catch{} }
+    }
+  }catch(e){}
+}
+
+async function guardarConfig(clave,valor){
+  return await api({action:"saveConfig",pass:PASS,clave:clave,valor:valor});
+}
+
+// ── ADMIN ─────────────────────────────────────────────────────
+function loginAdmin(){
+  var p=document.getElementById("adm-pass").value.trim();
+  if(p===PASS||p.toLowerCase()==="acyma#2026"){ document.getElementById("adm-err").style.display="none"; openAdmin(); }
+  else document.getElementById("adm-err").style.display="block";
+}
+
+async function openAdmin(){ showPage("pg-admin"); await recargar(); }
+
+function setAdmMsg(msg,color){
+  var el=document.getElementById("adm-msg");
+  el.textContent=msg; el.style.color=color||"#86efac"; el.style.display=msg?"inline":"none";
+  if(msg&&msg!=="Cargando...") setTimeout(function(){ el.style.display="none"; },2500);
+}
+
+async function recargar(){
+  setAdmMsg("Cargando...","#93c5fd");
+  await cargarConfig();
+  try{
+    var d=await api({action:"getAll"});
+    if(d&&d.registros) registros=d.registros.map(function(r){ return Object.assign({},r,{id:Number(r.id)}); });
+  }catch(e){ setAdmMsg("⚠️ Error","#f87171"); return; }
+  renderAdmin();
+}
+
+function calcPts(r){
+  var resps=[]; try{ resps=JSON.parse(r.respuestas||"[]"); }catch{}
+  var pts=0,tot=0;
+  PREGUNTAS.forEach(function(p,i){ if(resultados[p.id]!==undefined){ tot++; if(resps[i]===resultados[p.id]) pts++; } });
+  return {pts:pts,tot:tot};
+}
+
+function renderAdmin(){
+  var total=registros.length;
+  var cap=Object.keys(resultados).length;
+  // KPIs
+  document.getElementById("adm-kpis").innerHTML=[
+    ["Total participantes",total,"#f59e0b","🎟"],
+    ["Resultados capturados",cap+"/"+PREGUNTAS.length,"#86efac","✅"],
+    ["Preguntas activas",activas().length+"/"+PREGUNTAS.length,"#93c5fd","⚽"],
+  ].map(function(x){ return '<div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:14px"><p style="color:rgba(255,255,255,.4);font-size:11px;margin:0 0 4px">'+x[3]+' '+x[0]+'</p><p style="color:'+x[2]+';font-weight:700;font-size:24px;margin:0">'+x[1]+'</p></div>'; }).join("");
+
+  // Participantes
+  var fp=registros.map(function(r,i){
+    var sc=calcPts(r);
+    var c=sc.tot>0?(sc.pts/sc.tot>=0.6?"#86efac":"#f59e0b"):"rgba(255,255,255,.4)";
+    return '<tr><td style="color:rgba(255,255,255,.3)">'+(i+1)+'</td><td style="color:#fff;font-weight:500">'+(r.nombre||"—")+'</td><td style="color:#f59e0b;font-family:monospace;font-size:11px">'+(r.folio||"—")+'</td><td style="color:rgba(255,255,255,.5);font-size:11px">'+(r.correo||"—")+'</td><td style="color:rgba(255,255,255,.5)">'+(r.tel||"—")+'</td><td style="color:rgba(255,255,255,.3);font-size:11px;white-space:nowrap">'+(r.fecha||"—")+'</td><td><span style="color:'+c+';font-weight:700">'+(sc.tot>0?sc.pts+"/"+sc.tot:"—")+'</span></td><td><button onclick="eliminar('+r.id+')" style="background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.3);border-radius:6px;padding:3px 9px;color:#f87171;font-size:11px;cursor:pointer">✕</button></td></tr>';
+  }).join("");
+  document.getElementById("tc-part").innerHTML=total===0?'<p style="color:rgba(255,255,255,.3);padding:2rem 0">Sin registros aún.</p>'
+    :'<div style="overflow-x:auto"><table><thead><tr><th>#</th><th>Nombre</th><th>Folio</th><th>Correo</th><th>Teléfono</th><th>Fecha</th><th>Puntaje</th><th>✕</th></tr></thead><tbody>'+fp+'</tbody></table></div>';
+
+  // Resultados
+  var hr='<div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:1.25rem">';
+  hr+='<p style="font-weight:600;margin:0 0 4px">Captura los resultados oficiales</p>';
+  hr+='<p style="color:rgba(255,255,255,.4);font-size:12px;margin:0 0 16px">Al guardar, la plataforma calcula automáticamente quién acertó más.</p>';
+  PREGUNTAS.forEach(function(p){
+    var curr=resultados[p.id]||"";
+    hr+='<div style="margin-bottom:12px;padding:12px;background:rgba(255,255,255,.03);border:.5px solid '+(curr?"rgba(34,197,94,.4)":"rgba(255,255,255,.12)")+';border-radius:12px">';
+    hr+='<p style="font-size:10px;color:rgba(255,255,255,.35);font-weight:700;margin:0 0 3px">'+p.grp+'</p>';
+    hr+='<p style="font-size:13px;font-weight:500;margin:0 0 8px;color:rgba(255,255,255,.85)">'+p.txt+'</p>';
+    hr+='<select id="res-'+p.id+'" style="width:100%;background:#111;border:1px solid '+(curr?"rgba(34,197,94,.4)":"rgba(255,255,255,.15)")+';border-radius:8px;padding:8px 12px;color:#fff;font-size:13px;outline:none">';
+    hr+='<option value="" style="background:#111">— Sin resultado aún —</option>';
+    p.ops.forEach(function(op){ hr+='<option value="'+op+'" style="background:#111"'+(curr===op?" selected":"")+'>'+op+'</option>'; });
+    hr+='</select>';
+    if(curr) hr+='<p style="color:#86efac;font-size:11px;margin:4px 0 0">✅ '+curr+'</p>';
+    hr+='</div>';
+  });
+  hr+='<button class="btn btn-green btn-sm" onclick="guardarResultados()" style="margin-top:4px">💾 Guardar y calcular puntajes</button></div>';
+  document.getElementById("tc-res").innerHTML=hr;
+
+  // Respuestas cruzadas
+  var er=PREGUNTAS.map(function(_,i){ return '<th>P'+(i+1)+'</th>'; }).join("");
+  var fr=registros.map(function(r){
+    var resps=[]; try{ resps=JSON.parse(r.respuestas||"[]"); }catch{}
+    var celdas=PREGUNTAS.map(function(p,i){
+      var resp=resps[i]||"—";
+      var resOf=resultados[p.id];
+      var col=resOf?(resp===resOf?"#86efac":"#f87171"):"rgba(255,255,255,.45)";
+      return '<td style="color:'+col+';font-size:11px;white-space:nowrap">'+resp+'</td>';
+    }).join("");
+    var sc=calcPts(r);
+    return '<tr><td style="color:#fff;font-weight:500;white-space:nowrap">'+(r.nombre||"—")+'</td><td style="color:#f59e0b;font-family:monospace;font-size:11px">'+(r.folio||"—")+'</td>'+celdas+'<td style="font-weight:700;color:'+(sc.tot>0?"#86efac":"rgba(255,255,255,.4)")+'">'+(sc.tot>0?sc.pts+"/"+sc.tot:"—")+'</td></tr>';
+  }).join("");
+  document.getElementById("tc-resp").innerHTML=registros.length===0?'<p style="color:rgba(255,255,255,.3);padding:2rem 0">Sin registros.</p>'
+    :'<div style="overflow-x:auto"><table><thead><tr><th>Nombre</th><th>Folio</th>'+er+'<th>Puntaje</th></tr></thead><tbody>'+fr+'</tbody></table></div><div style="margin-top:10px;padding:10px;background:rgba(255,255,255,.04);border-radius:8px;font-size:12px;color:rgba(255,255,255,.4)">🟢 Acertó · 🔴 No acertó · Gris = sin resultado</div>';
+
+  // Activar/Desactivar
+  var hc='<div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:1.25rem">';
+  hc+='<p style="font-weight:600;margin:0 0 4px">Activar / Desactivar preguntas</p>';
+  hc+='<p style="color:rgba(255,255,255,.4);font-size:12px;margin:0 0 16px">Las preguntas desactivadas no aparecen para nuevos participantes. Los cambios se guardan en Google Sheets.</p>';
+  PREGUNTAS.forEach(function(p){
+    hc+='<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;margin-bottom:8px;background:rgba(255,255,255,.03);border:.5px solid '+(p.activa?"rgba(34,197,94,.3)":"rgba(239,68,68,.2)")+';border-radius:12px;gap:10px;flex-wrap:wrap">';
+    hc+='<div style="flex:1;min-width:200px"><p style="font-size:10px;color:rgba(255,255,255,.35);margin:0 0 2px">'+p.grp+'</p><p style="font-size:13px;color:rgba(255,255,255,.8);margin:0">'+p.txt+'</p></div>';
+    hc+='<div style="display:flex;align-items:center;gap:8px">';
+    hc+='<span style="font-size:11px;font-weight:700;color:'+(p.activa?"#86efac":"#f87171")+'">'+(p.activa?"🟢 Activa":"🔴 Desactivada")+'</span>';
+    hc+='<button onclick="togglePregunta('+p.id+')" style="background:'+(p.activa?"rgba(239,68,68,.15)":"rgba(34,197,94,.15)")+';border:1px solid '+(p.activa?"rgba(239,68,68,.4)":"rgba(34,197,94,.4)")+';border-radius:8px;padding:5px 12px;color:'+(p.activa?"#f87171":"#86efac")+';font-size:12px;font-weight:600;cursor:pointer">'+(p.activa?"Desactivar":"Activar")+'</button>';
+    hc+='</div></div>';
+  });
+  hc+='</div>';
+  document.getElementById("tc-cfg").innerHTML=hc;
+
+  setAdmMsg("","");
+}
+
+async function togglePregunta(id){
+  PREGUNTAS.forEach(function(p){ if(p.id===id) p.activa=!p.activa; });
+  var preg=PREGUNTAS.find(function(p){ return p.id===id; });
+  setAdmMsg("Guardando...","#93c5fd");
+  var d=await guardarConfig("preg_"+id, String(preg.activa));
+  if(d&&d.ok){ renderAdmin(); setTab("cfg"); setAdmMsg("✅ Guardado en Google Sheets"); }
+  else{ setAdmMsg("⚠️ Error al guardar","#f87171"); }
+}
+
+async function guardarResultados(){
+  PREGUNTAS.forEach(function(p){
+    var el=document.getElementById("res-"+p.id);
+    if(!el) return;
+    if(el.value) resultados[p.id]=el.value;
+    else delete resultados[p.id];
+  });
+  setAdmMsg("Guardando...","#93c5fd");
+  await guardarConfig("resultados", JSON.stringify(resultados));
+  renderAdmin(); setTab("res"); setAdmMsg("✅ Resultados guardados");
+}
+
+function setTab(id){
+  document.querySelectorAll(".tab-btn").forEach(function(b){ b.classList.remove("on"); });
+  document.querySelectorAll(".tab").forEach(function(t){ t.classList.remove("on"); });
+  document.getElementById("tb-"+id).classList.add("on");
+  document.getElementById("tc-"+id).classList.add("on");
+}
+
+async function eliminar(id){
+  if(!confirm("¿Eliminar este registro?")) return;
+  try{ await api({action:"delete",id:id,pass:PASS}); }catch{}
+  registros=registros.filter(function(r){ return r.id!==id; });
+  renderAdmin(); setAdmMsg("🗑 Eliminado");
+}
+
+function exportExcel(){
+  var cols=["#","Nombre","Folio","Correo","Teléfono","Fecha","Puntaje"];
+  PREGUNTAS.forEach(function(p,i){ cols.push("P"+(i+1)+": "+p.txt.substring(0,50)); });
+  var rows=[cols];
+  registros.forEach(function(r,i){
+    var resps=[]; try{ resps=JSON.parse(r.respuestas||"[]"); }catch{}
+    var sc=calcPts(r);
+    var fila=[i+1,r.nombre||"",r.folio||"",r.correo||"",r.tel||"",r.fecha||"",sc.tot>0?sc.pts+"/"+sc.tot:"—"];
+    PREGUNTAS.forEach(function(_,pi){ fila.push(resps[pi]||""); });
+    rows.push(fila);
+  });
+  var csv=rows.map(function(r){ return r.map(function(c){ return '"'+String(c).replace(/"/g,'""')+'"'; }).join(","); }).join("\n");
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8;"}));
+  a.download="rifa_asador_"+new Date().toISOString().slice(0,10)+".csv";
+  a.click();
+}
+</script>
+</body>
+</html>
